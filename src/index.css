@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Personal palette */
+  --brand-navy: #0b2545;
+  --brand-purple: #6b21a8;
+  --brand-black: #0b0b0b;
+  --bg-gradient: linear-gradient(
+    135deg,
+    var(--brand-navy) 0%,
+    #2b3b74 40%,
+    var(--brand-purple) 100%
+  );
+  --card-bg: rgba(255, 255, 255, 0.98);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  overflow-x: hidden; /* prevent horizontal scrolling */
+  background: var(--bg-gradient);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial;
+}
+
+/* Central container to avoid horizontal overflow */
+.app-container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Button system */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 12px;
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  min-height: 48px;
+}
+.btn-primary {
+  background: var(--brand-navy);
+  color: white;
+}
+.btn-primary:hover {
+  filter: brightness(1.05);
+}
+.btn-accent {
+  background: var(--brand-purple);
+  color: white;
+}
+.btn-accent:hover {
+  filter: brightness(1.05);
+}
+.btn-dark {
+  background: var(--brand-black);
+  color: white;
+}
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.card {
+  background: var(--card-bg);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(11, 37, 69, 0.12);
+  padding: 1rem;
+}
+
+/* Make sure content doesn't exceed viewport width */
+.no-overflow-x {
+  overflow-x: hidden;
+}
